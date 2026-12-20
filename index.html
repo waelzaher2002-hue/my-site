@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>موقعي</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+    * { box-sizing: border-box; font-family: 'Cairo', Arial, sans-serif; }
+    body {
+      margin: 0; padding: 20px; min-height: 100vh;
+      text-align: center; color: #0a1929;
+      background: linear-gradient(135deg, #0a1929, #1565c0, #64b5f6);
+    }
+
+    /* شاشة الترحيب والباسورد */
+    .screen {
+      position: fixed; inset: 0; z-index: 9;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      background: #0a1929; color: white; padding: 20px;
+    }
+    #welcome { z-index: 10; }
+
+    .bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 16px; }
+
+    .card {
+      max-width: 700px; margin: 0 auto; padding: 40px;
+      background: white; border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+    h2 { margin-top: 0; }
+
+    input {
+      display: block; width: 100%; max-width: 320px; margin: 0 auto 10px;
+      padding: 12px 16px; font-size: 16px;
+      border: 2px solid #bbdefb; border-radius: 12px; outline: none;
+    }
+    input:focus { border-color: #1e88e5; box-shadow: 0 0 0 4px #e3f2fd; }
+
+    button {
+      padding: 8px 24px; font-size: 16px; cursor: pointer;
+      border: 2px solid #1e88e5; border-radius: 12px;
+      background: #1e88e5; color: white;
+    }
+    button:hover { background: #0d47a1; }
+    button.active { background: white; color: #0d47a1; }
+
+    .msg { font-size: 22px; font-weight: 700; }
+    ul { list-style: none; padding: 0; }
+    .card img { max-width: 100%; width: 250px; border-radius: 16px; }
+    .hidden { display: none; }
+
+    /* شكل الموبايل */
+    body.mobile { padding: 10px; }
+    body.mobile .card { max-width: 380px; padding: 20px; border-radius: 16px; }
+    body.mobile #menu { flex-direction: column; max-width: 380px; margin: 0 auto 16px; }
+    body.mobile #menu button, body.mobile input { max-width: 100%; padding: 14px; font-size: 18px; }
+    body.mobile h2 { font-size: 22px; }
+  </style>
+</head>
+<body>
+
+  <div id="welcome" class="screen">
+   <div style="font-size: 100px;">👋</div>
+    <h1>أهلاً بيك 👋</h1>
+  </div>
+
+  <div id="lock" class="screen">
+    <h2>اكتب الباسورد 🔒</h2>
+    <input type="password" id="pass" maxlength="8" placeholder="واضغط Enter"
+           onkeydown="if (event.key === 'Enter') login()">
+    <p id="passMsg"></p>
+  </div>
+
+  <div class="bar">
+    <button id="pcBtn" onclick="setDevice('pc')">💻 كمبيوتر</button>
+    <button id="mobileBtn" onclick="setDevice('mobile')">📱 موبايل</button>
+  </div>
+
+  <nav class="bar" id="menu">
+    <button onclick="showSection('evenodd')">زوجي وفردي</button>
+    <button onclick="showSection('guessing')">اللعبة</button>
+  </nav>
+
+  <div class="card" id="evenodd">
+    <h2>احسب رقمك هنا</h2>
+    <input type="number" id="num" placeholder="اكتب رقم واضغط Enter"
+           onkeydown="if (event.key === 'Enter') check()">
+    <p id="result" class="msg"></p>
+    <img id="pic" class="hidden" src="photo.jpg" alt="صورة">
+    <img id="cat" class="hidden" src="cat.gif" alt="قطة بترقص">
+    <ul id="history"></ul>
+    <button onclick="clearAll()">مسح</button>
+  </div>
+
+  <div class="card hidden" id="guessing">
+    <h2>لعبة خمّن الرقم</h2>
+    <button onclick="startGame()">ابدأ اللعبة 🎮</button>
+    <div id="game" class="hidden">
+      <p>أنا اخترت رقم من 1 لـ 100</p>
+      <input type="number" id="guess" placeholder="خمّن واضغط Enter"
+             onkeydown="if (event.key === 'Enter') playGuess()">
+      <p id="hint" class="msg"></p>
+    </div>
+  </div>
+
+  <script>
+    const get = id => document.getElementById(id);
+    let secret, tries;
+
+    setTimeout(() => {
+      get("welcome").classList.add("hidden");
+      get("pass").focus();
+    }, 3000);
+
+    function login() {
+      if (get("pass").value === "12345678") get("lock").classList.add("hidden");
+      else get("passMsg").textContent = "الباسورد غلط ❌";
+    }
+
+    function setDevice(type) {
+      document.body.classList.toggle("mobile", type === "mobile");
+      get("pcBtn").classList.toggle("active", type === "pc");
+      get("mobileBtn").classList.toggle("active", type === "mobile");
+    }
+    setDevice(window.innerWidth < 600 ? "mobile" : "pc");
+
+    function showSection(name) {
+      ["evenodd", "guessing"].forEach(id =>
+        get(id).classList.toggle("hidden", id !== name));
+    }
+
+    function check() {
+      const value = get("num").value;
+      const result = get("result");
+      get("pic").classList.add("hidden");
+      get("cat").classList.add("hidden");
+
+      if (value === "" || !Number.isInteger(Number(value))) {
+        result.textContent = "اكتب رقم صحيح";
+        result.style.color = "red";
+        return;
+      }
+
+      const even = Number(value) % 2 === 0;
+      result.textContent = even ? "الرقم زوجي" : "الرقم فردي";
+      result.style.color = even ? "green" : "darkorange";
+      get(even ? "pic" : "cat").classList.remove("hidden");
+
+      const item = document.createElement("li");
+      item.textContent = value + " - " + result.textContent;
+      get("history").prepend(item);
+      if (get("history").children.length > 5) get("history").lastElementChild.remove();
+    }
+
+    function clearAll() {
+      get("num").value = "";
+      get("result").textContent = "";
+      get("history").innerHTML = "";
+      get("pic").classList.add("hidden");
+      get("cat").classList.add("hidden");
+    }
+
+    function startGame() {
+      secret = Math.floor(Math.random() * 100) + 1;
+      tries = 0;
+      get("game").classList.remove("hidden");
+      get("hint").textContent = "";
+      get("guess").value = "";
+      get("guess").focus();
+    }
+
+    function playGuess() {
+      const n = Number(get("guess").value);
+      const hint = get("hint");
+
+      if (!Number.isInteger(n) || n < 1 || n > 100) {
+        hint.textContent = "اكتب رقم من 1 لـ 100";
+        return;
+      }
+      tries++;
+      if (n === secret) hint.textContent = "🎉 صح! جبته في " + tries + " محاولة";
+      else hint.textContent = n < secret ? "⬆️ الرقم أكبر" : "⬇️ الرقم أصغر";
+      get("guess").select();
+    }
+  </script>
+
+</body>
+</html>

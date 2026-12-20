@@ -3,68 +3,85 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>موقعي</title>
+  <title>كود الزوجي والفردي بلغة بايثون</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
 
+    :root { --navy: #0a1929; --blue: #1e88e5; --deep: #0d47a1; --sky: #bbdefb; --ease: cubic-bezier(.2,.8,.2,1); }
     * { box-sizing: border-box; font-family: 'Cairo', Arial, sans-serif; }
-    body {
-      margin: 0; padding: 20px; min-height: 100vh;
-      text-align: center; color: #0a1929;
-      background: linear-gradient(135deg, #0a1929, #1565c0, #64b5f6);
-    }
+    body { margin: 0; min-height: 100vh; color: var(--navy); background: linear-gradient(135deg, #0a1929, #1565c0 60%, #64b5f6); }
+    .hidden { display: none !important; }
 
-    /* شاشة الترحيب والباسورد */
-    .screen {
-      position: fixed; inset: 0; z-index: 9;
-      display: flex; flex-direction: column;
-      justify-content: center; align-items: center;
-      background: #0a1929; color: white; padding: 20px;
-    }
+    /* الترحيب والباسورد */
+    .screen { position: fixed; inset: 0; z-index: 9; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; text-align: center; color: white; background: var(--navy); }
     #welcome { z-index: 10; }
+    .wave { font-size: 100px; display: inline-block; transform-origin: 70% 70%; animation: wave 1.6s ease-in-out infinite; }
+    @keyframes wave { 0%,60%,100% { transform: rotate(0); } 10%,30% { transform: rotate(16deg); } 20%,40% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
 
-    .bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 16px; }
+    input { width: 100%; max-width: 320px; padding: 12px 16px; font-size: 16px; border: 2px solid var(--sky); border-radius: 12px; outline: none; transition: .25s; }
+    input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px #e3f2fd; }
+    button { padding: 9px 22px; font-size: 16px; cursor: pointer; color: white; background: var(--blue); border: 2px solid var(--blue); border-radius: 12px; transition: .25s var(--ease); }
+    button:hover { background: var(--deep); border-color: var(--deep); transform: translateY(-2px); }
+    button:active { transform: scale(.96); }
 
-    .card {
-      max-width: 700px; margin: 0 auto; padding: 40px;
-      background: white; border-radius: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-    }
-    h2 { margin-top: 0; }
+    /* الصفحة الرئيسية */
+    main { max-width: 1100px; margin: 0 auto; padding: 28px 16px 60px; }
+    header { text-align: center; color: white; margin-bottom: 22px; animation: rise .7s var(--ease) both; }
+    header h1 { margin: 0 0 6px; font-size: clamp(28px, 5vw, 44px); font-weight: 900; }
+    header p { margin: 0; opacity: .85; }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
-    input {
-      display: block; width: 100%; max-width: 320px; margin: 0 auto 10px;
-      padding: 12px 16px; font-size: 16px;
-      border: 2px solid #bbdefb; border-radius: 12px; outline: none;
-    }
-    input:focus { border-color: #1e88e5; box-shadow: 0 0 0 4px #e3f2fd; }
+    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 22px; }
+    .tabs button { background: transparent; border-color: rgba(255,255,255,.6); }
+    .tabs button.active { background: white; color: var(--deep); border-color: white; }
 
-    button {
-      padding: 8px 24px; font-size: 16px; cursor: pointer;
-      border: 2px solid #1e88e5; border-radius: 12px;
-      background: #1e88e5; color: white;
-    }
-    button:hover { background: #0d47a1; }
-    button.active { background: white; color: #0d47a1; }
+    .lesson { display: none; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .lesson.show { display: grid; }
+    .panel { background: white; border-radius: 22px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.28); }
+    .lesson.show .panel:first-child { animation: slideR .6s var(--ease) both; }
+    .lesson.show .panel:last-child  { animation: slideL .6s .12s var(--ease) both; }
+    @keyframes slideR { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: none; } }
+    @keyframes slideL { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: none; } }
+    h2 { margin: 0 0 14px; }
+    h3 { margin: 18px 0 8px; color: var(--deep); }
 
-    .msg { font-size: 22px; font-weight: 700; }
-    ul { list-style: none; padding: 0; }
-    .card img { max-width: 100%; width: 250px; border-radius: 16px; }
-    .hidden { display: none; }
+    .shot, .ph { width: 100%; border-radius: 14px; margin-bottom: 14px; }
+    .shot { display: block; max-width: 320px; margin-right: auto; margin-left: auto; }
+    .ph { padding: 36px 12px; text-align: center; color: var(--deep); background: #e3f2fd; border: 2px dashed var(--blue); }
 
-    /* شكل الموبايل */
-    body.mobile { padding: 10px; }
-    body.mobile .card { max-width: 380px; padding: 20px; border-radius: 16px; }
-    body.mobile #menu { flex-direction: column; max-width: 380px; margin: 0 auto 16px; }
-    body.mobile #menu button, body.mobile input { max-width: 100%; padding: 14px; font-size: 18px; }
-    body.mobile h2 { font-size: 22px; }
+    ol { padding: 0 20px 0 0; margin: 0; }
+    .lesson.show li { margin-bottom: 8px; animation: rise .5s calc(.35s + var(--i) * .15s) var(--ease) both; }
+
+    .codebox { position: relative; margin-top: 14px; }
+    pre { margin: 0; padding: 16px; overflow-x: auto; direction: ltr; text-align: left; color: #e3f2fd; background: var(--navy); border-radius: 14px; font: 14px/1.7 Consolas, monospace; }
+    .copy { position: absolute; top: 8px; left: 8px; padding: 4px 12px; font-size: 13px; }
+
+    .demo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 260px; text-align: center; }
+    .out { min-height: 38px; font-size: 24px; font-weight: 700; color: var(--deep); }
+    .pop { animation: pop .45s var(--ease); }
+    @keyframes pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+    .box { width: 140px; height: 140px; border-radius: 22px; background: #cfd8dc; transition: background .5s var(--ease), transform .5s var(--ease); }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+    @media (max-width: 800px) { .lesson.show { grid-template-columns: 1fr; } .panel { padding: 18px; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+    .label { margin: 0 0 8px; text-align: center; color: rgba(255,255,255,.85); font-weight: 700; }
+    .src { margin: -8px 0 12px; color: #607d8b; font-size: 14px; }
+    .qtext { font-size: 18px; font-weight: 700; margin: 0; }
+    .qopt { width: 100%; max-width: 320px; color: var(--deep); background: #e3f2fd; border-color: #e3f2fd; }
+    .qopt:hover { color: white; }
+    .qopt.ok { color: white; background: #2e7d32; border-color: #2e7d32; animation: pop .45s var(--ease); }
+    .qopt.no { color: white; background: #c62828; border-color: #c62828; }
+    .why { min-height: 44px; font-weight: 700; color: var(--deep); }
+    .demo img { width: 200px; max-width: 100%; border-radius: 16px; animation: pop .45s var(--ease); }
   </style>
 </head>
 <body>
 
   <div id="welcome" class="screen">
-   <div style="font-size: 100px;">👋</div>
-    <h1>أهلاً بيك 👋</h1>
+    <div class="wave">👋</div>
+    <h1>أهلاً بيك</h1>
   </div>
 
   <div id="lock" class="screen">
@@ -74,116 +91,332 @@
     <p id="passMsg"></p>
   </div>
 
-  <div class="bar">
-    <button id="pcBtn" onclick="setDevice('pc')">💻 كمبيوتر</button>
-    <button id="mobileBtn" onclick="setDevice('mobile')">📱 موبايل</button>
-  </div>
+  <main id="app" class="hidden">
+    <header>
+      <h1>كود الزوجي والفردي بلغة بايثون</h1>
+      <p>اقرا الشرح بالبايثون، وجرّب النموذج جنبه على طول</p>
+    </header>
 
-  <nav class="bar" id="menu">
-    <button onclick="showSection('evenodd')">زوجي وفردي</button>
-    <button onclick="showSection('guessing')">اللعبة</button>
-  </nav>
+    <p class="label">تطبيق: الزوجي والفردي</p>
+    <nav class="tabs">
+      <button onclick="showLesson(1)">1. فكرة الباقي</button>
+      <button onclick="showLesson(2)">2. الشرط if</button>
+      <button onclick="showLesson(3)">3. الحماية try</button>
+    </nav>
 
-  <div class="card" id="evenodd">
-    <h2>احسب رقمك هنا</h2>
-    <input type="number" id="num" placeholder="اكتب رقم واضغط Enter"
-           onkeydown="if (event.key === 'Enter') check()">
-    <p id="result" class="msg"></p>
-    <img id="pic" class="hidden" src="photo.jpg" alt="صورة">
-    <img id="cat" class="hidden" src="cat.gif" alt="قطة بترقص">
-    <ul id="history"></ul>
-    <button onclick="clearAll()">مسح</button>
-  </div>
+    <p class="label">المنهج: الترم الأول</p>
+    <nav class="tabs" id="ctabs"></nav>
 
-  <div class="card hidden" id="guessing">
-    <h2>لعبة خمّن الرقم</h2>
-    <button onclick="startGame()">ابدأ اللعبة 🎮</button>
-    <div id="game" class="hidden">
-      <p>أنا اخترت رقم من 1 لـ 100</p>
-      <input type="number" id="guess" placeholder="خمّن واضغط Enter"
-             onkeydown="if (event.key === 'Enter') playGuess()">
-      <p id="hint" class="msg"></p>
-    </div>
-  </div>
+    <!-- الدرس 1 -->
+    <section class="lesson" id="l1">
+      <div class="panel">
+        <h2>الدرس 1: فكرة الباقي</h2>
+        <img class="shot" src="code.jpg" alt="شرح الدرس 1"
+             onerror="this.outerHTML='<div class=ph>حط صورة الشرح هنا باسم code.jpg</div>'">
+        <ol>
+          <li style="--i:0">الرقم <b>الزوجي</b> بيتقسم على 2 من غير باقي.</li>
+          <li style="--i:1">علامة <b>%</b> بتجيب الباقي: <b>8 % 2 = 0</b> و <b>7 % 2 = 1</b>.</li>
+          <li style="--i:2">يعني لو الباقي <b>0</b> الرقم زوجي، وغير كده فردي.</li>
+        </ol>
+        <div class="codebox">
+          <button class="copy" onclick="copyCode(this, 'c1')">نسخ</button>
+<pre id="c1">n = int(input("اكتب رقم: "))
+
+print("الباقي:", n % 2)</pre>
+        </div>
+      </div>
+      <div class="panel demo">
+        <h3>النموذج</h3>
+        <input type="number" id="d1in" placeholder="اكتب رقم">
+        <button onclick="demo1()">هات الباقي</button>
+        <div class="out" id="o1"></div>
+      </div>
+    </section>
+
+    <!-- الدرس 2 -->
+    <section class="lesson" id="l2">
+      <div class="panel">
+        <h2>الدرس 2: الشرط if</h2>
+        <img class="shot" src="code.jpg" alt="شرح الدرس 2"
+             onerror="this.outerHTML='<div class=ph>حط صورة الشرح هنا باسم code.jpg</div>'">
+        <ol>
+          <li style="--i:0">خد الرقم بـ <b>input</b> وحوّله لعدد بـ <b>int</b>.</li>
+          <li style="--i:1">اسأل بـ <b>if</b>: هل الباقي بيساوي صفر؟ ولاحظ المسافة قبل السطر اللي تحته.</li>
+          <li style="--i:2">لو آه اكتب "زوجي"، ولو لأ اكتب "فردي" بـ <b>else</b>.</li>
+        </ol>
+        <div class="codebox">
+          <button class="copy" onclick="copyCode(this, 'c2')">نسخ</button>
+<pre id="c2">n = int(input("اكتب رقم: "))
+
+if n % 2 == 0:
+    print("الرقم زوجي")
+else:
+    print("الرقم فردي")</pre>
+        </div>
+      </div>
+      <div class="panel demo">
+        <h3>النموذج</h3>
+        <input type="number" id="d2in" placeholder="اكتب رقم">
+        <button onclick="demo2()">احسب</button>
+        <div class="out" id="o2"></div>
+        <img id="pic2" class="hidden" src="photo.jpg" alt="زوجي" onerror="this.remove()">
+        <img id="cat2" class="hidden" src="cat.gif" alt="فردي" onerror="this.remove()">
+      </div>
+    </section>
+
+    <!-- الدرس 3 -->
+    <section class="lesson" id="l3">
+      <div class="panel">
+        <h2>الدرس 3: الحماية بـ try / except</h2>
+        <img class="shot" src="code.jpg" alt="شرح الدرس 3"
+             onerror="this.outerHTML='<div class=ph>حط صورة الشرح هنا باسم code.jpg</div>'">
+        <ol>
+          <li style="--i:0">حط الكود جوه <b>try</b> علشان لو حصل خطأ البرنامج مايقفش.</li>
+          <li style="--i:1">لو حد كتب حرف أو كسر، <b>int</b> بتطلع خطأ اسمه <b>ValueError</b>.</li>
+          <li style="--i:2">اكتب <b>except ValueError</b> واعرض رسالة "اكتب رقم صحيح". و<b>input</b> بيستنى Enter لوحده.</li>
+        </ol>
+        <div class="codebox">
+          <button class="copy" onclick="copyCode(this, 'c3')">نسخ</button>
+<pre id="c3">try:
+    n = int(input("اكتب رقم: "))
+
+    if n % 2 == 0:
+        print("الرقم زوجي")
+    else:
+        print("الرقم فردي")
+except ValueError:
+    print("اكتب رقم صحيح")</pre>
+        </div>
+      </div>
+      <div class="panel demo">
+        <h3>النموذج</h3>
+        <input type="number" id="d3in" placeholder="اكتب رقم واضغط Enter"
+               onkeydown="if (event.key === 'Enter') demo3()">
+        <div class="out" id="o3"></div>
+        <img id="pic3" class="hidden" src="photo.jpg" alt="زوجي" onerror="this.remove()">
+        <img id="cat3" class="hidden" src="cat.gif" alt="فردي" onerror="this.remove()">
+      </div>
+    </section>
+  </main>
 
   <script>
-    const get = id => document.getElementById(id);
-    let secret, tries;
+    const $ = id => document.getElementById(id);
 
-    setTimeout(() => {
-      get("welcome").classList.add("hidden");
-      get("pass").focus();
-    }, 3000);
+    setTimeout(() => { $("welcome").classList.add("hidden"); $("pass").focus(); }, 3000);
 
     function login() {
-      if (get("pass").value === "12345678") get("lock").classList.add("hidden");
-      else get("passMsg").textContent = "الباسورد غلط ❌";
+      if ($("pass").value === "12345678") {
+        $("lock").classList.add("hidden");
+        $("app").classList.remove("hidden");
+        showLesson(1);
+      } else {
+        $("passMsg").textContent = "الباسورد غلط ❌";
+      }
     }
 
-    function setDevice(type) {
-      document.body.classList.toggle("mobile", type === "mobile");
-      get("pcBtn").classList.toggle("active", type === "pc");
-      get("mobileBtn").classList.toggle("active", type === "mobile");
-    }
-    setDevice(window.innerWidth < 600 ? "mobile" : "pc");
-
-    function showSection(name) {
-      ["evenodd", "guessing"].forEach(id =>
-        get(id).classList.toggle("hidden", id !== name));
+    function showLesson(n) {
+      document.querySelectorAll(".lesson").forEach(l => l.classList.remove("show"));
+      void document.body.offsetWidth;
+      $("l" + n).classList.add("show");
+      document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b.getAttribute("onclick") === "showLesson(" + n + ")"));
     }
 
-    function check() {
-      const value = get("num").value;
-      const result = get("result");
-      get("pic").classList.add("hidden");
-      get("cat").classList.add("hidden");
+    function copyCode(btn, id) {
+      navigator.clipboard.writeText($(id).innerText).then(() => {
+        btn.textContent = "تم النسخ ✓";
+        setTimeout(() => btn.textContent = "نسخ", 1500);
+      });
+    }
 
-      if (value === "" || !Number.isInteger(Number(value))) {
-        result.textContent = "اكتب رقم صحيح";
-        result.style.color = "red";
-        return;
+    function say(id, text) {
+      const el = $(id);
+      el.textContent = text;
+      el.classList.remove("pop");
+      void el.offsetWidth;
+      el.classList.add("pop");
+    }
+
+    function demo1() {
+      const raw = $("d1in").value;
+      if (raw === "") { say("o1", "اكتب رقم الأول"); return; }
+      const n = Number(raw);
+      say("o1", n + " ÷ 2 ← الباقي " + (n % 2));
+    }
+
+    function verdict(raw) {
+      if (raw === "" || !Number.isInteger(Number(raw))) return ["اكتب رقم صحيح", "#c62828", null];
+      return Number(raw) % 2 === 0 ? ["الرقم زوجي", "#2e7d32", "p"] : ["الرقم فردي", "#ef6c00", "c"];
+    }
+
+    function run(n, raw) {
+      const [text, color, kind] = verdict(raw);
+      say("o" + n, text);
+      $("o" + n).style.color = color;
+      [["p", "pic"], ["c", "cat"]].forEach(([k, id]) => {
+        const img = $(id + n);
+        if (img) img.classList.toggle("hidden", k !== kind);
+      });
+    }
+
+    function demo2() { run(2, $("d2in").value); }
+    function demo3() { run(3, $("d3in").value); }
+
+    const CUR = [
+      { s: "التفكير الحاسوبي", t: "التفكير الحاسوبي وحل المشكلات", pg: "ص 5 - 17",
+        pts: ["التفكير الحاسوبي طريقة منظمة لحل المشكلات زي ما الكمبيوتر بيعمل.",
+              "أربع خطوات: تحليل المشكلة، والتعرف على الأنماط، والتجريد، وتصميم الخوارزمية.",
+              "التجريد معناه تركّز على المهم وتسيب التفاصيل اللي ملهاش لازمة.",
+              "لحل أي مشكلة: افهمها، وحدد المدخلات والمخرجات، واكتب الخطوات، وحوّلها لكود، واختبر الحل."],
+        code: 'num1 = int(input("الرقم الأول: "))\nnum2 = int(input("الرقم التاني: "))\n\nprint(num1 + num2)',
+        q: "أنهي خطوة بتركّز على المعلومات المهمة وبتسيب التفاصيل غير الضرورية؟",
+        o: ["تحليل المشكلة", "التجريد", "التعرف على الأنماط"], a: 1,
+        why: "التجريد (Abstraction) بيركّز على المدخلات والمخرجات بس." },
+
+      { s: "الخوارزميات", t: "خوارزميات الذكاء الاصطناعي", pg: "ص 18 - 30",
+        pts: ["الخوارزمية خطوات مرتبة ترتيب منطقي لحل مشكلة معينة.",
+              "من أنواعها: التسلسلية، والشرطية (if)، والتكرارية (Loop)، والبحث، والترتيب.",
+              "في خريطة التدفق: البيضاوي للبداية والنهاية، والمستطيل للعمليات، ومتوازي الأضلاع للإدخال والإخراج، والمعين للقرار.",
+              "التكرار بيوفر الوقت بدل ما تكتب نفس الكود كذا مرة."],
+        code: 'for i in range(5):\n    print("Hello")',
+        q: "الشكل المعين في خريطة التدفق بيُستخدم في إيه؟",
+        o: ["البداية والنهاية", "اتخاذ القرار (الشرط)", "الإدخال والإخراج"], a: 1,
+        why: "المعين هو مكان السؤال: هل الشرط اتحقق؟ نعم أو لأ." },
+
+      { s: "النصوص والقوائم", t: "السلاسل النصية والقوائم في Python", pg: "ص 31 - 41",
+        pts: ["السلسلة النصية (String) حروف وأرقام ورموز بين علامتي تنصيص.",
+              "العد بيبدأ من صفر، والرقم -1 بيجيب آخر حرف.",
+              "القائمة (List) بين أقواس مربعة [ ] وتقدر تعدّل فيها بعد ما تعملها.",
+              "append بتضيف عنصر، وremove بتحذف عنصر."],
+        code: 'text = "hello"\nprint(len(text))      # 5\nprint(text[0])        # h\nprint(text[-1])       # o\nprint(text.upper())   # HELLO\n\nnames = ["Ahmed", "Ali"]\nnames.append("Sara")\nprint(names)',
+        q: 'لو text = "hello"، إيه ناتج print(text[-1])؟',
+        o: ["h", "o", "hello"], a: 1,
+        why: "الرقم -1 بيرجّع آخر حرف في النص، وهو o." },
+
+      { s: "الدوال", t: "الدوال ذات المعاملات في Python", pg: "ص 42 - 52",
+        pts: ["الدالة (Function) تعليمات بتكتبها مرة وتستخدمها كذا مرة.",
+              "المعاملات (Parameters) قيم بنبعتها للدالة علشان تشتغل عليها.",
+              "بنعرّف الدالة بكلمة def، وبعدين ننده عليها باسمها ونديها القيم.",
+              "مثال تطبيقي: دالة بتحسب مساحة الدائرة من نصف القطر."],
+        code: 'def add_numbers(a, b):\n    result = a + b\n    print(result)\n\nadd_numbers(3, 5)',
+        q: "أنهي كلمة بنعرّف بيها الدالة في Python؟",
+        o: ["def", "print", "input"], a: 0,
+        why: "def اختصار define، يعني عرّف." },
+
+      { s: "معالجة الأخطاء", t: "معالجة أخطاء مدخلات المستخدم", pg: "ص 53 - 63",
+        pts: ["لو المستخدم كتب كلمة بدل رقم، int() بتطلع خطأ اسمه ValueError والبرنامج بيقف.",
+              "بنحط الكود اللي ممكن يغلط جوه try.",
+              "ولو حصل خطأ بنكمل في except ونعرض رسالة مناسبة.",
+              "ممكن نحدد نوع الخطأ، زي ZeroDivisionError لما نقسم على صفر."],
+        code: 'try:\n    num = int(input("Enter a number: "))\n    print(10 / num)\nexcept ValueError:\n    print("Please enter numbers only!")\nexcept ZeroDivisionError:\n    print("You cannot divide by zero!")',
+        q: 'لو كتب المستخدم "ahmed" مع int()، أنهي خطأ بيظهر؟',
+        o: ["ZeroDivisionError", "ValueError", "SyntaxError"], a: 1,
+        why: "مينفعش تتحول كلمة لرقم، فبيظهر ValueError." },
+
+      { s: "التنبؤ", t: "التنبؤ باستخدام نموذج الذكاء الاصطناعي", pg: "ص 64 - 75",
+        pts: ["البرمجة التقليدية أوامر ثابتة بتدي نفس النتيجة كل مرة ومبتتعلمش.",
+              "نموذج الذكاء الاصطناعي بيتعلم من البيانات ويكتشف النمط (Pattern).",
+              "التنبؤ إنك تتوقع قيمة مجهولة بناءً على بيانات سابقة ونمط موجود.",
+              "مثال الكتاب: كل ساعة مذاكرة زيادة بتزود الدرجة 10 (1 ساعة = 50، و2 = 60، و3 = 70)."],
+        code: 'hours = 4\nscore = 40 + 10 * hours   # نفس النمط بمعادلة بسيطة\nprint(score)',
+        q: "لو 3 ساعات = 70 والساعة بتزود 10 درجات، كام درجة 4 ساعات؟",
+        o: ["75", "80", "90"], a: 1,
+        why: "70 + 10 = 80، وده معنى اتباع النمط." },
+
+      { s: "الملكية الفكرية", t: "الذكاء الاصطناعي وحقوق الملكية الفكرية", pg: "ص 76 - 80",
+        pts: ["اعتبر أي حاجة تكتبها للذكاء الاصطناعي كأنها منشور عام.",
+              "متشاركش اسمك الكامل أو عنوانك أو رقم تليفونك أو اسم مدرستك.",
+              "ومتشاركش أسرار العيلة أو صورك الخاصة أو كلمات المرور.",
+              "اقرا شروط الاستخدام (TOS): العمر المناسب، وملكية المحتوى، وحق حذف سجل المحادثات."],
+        q: "أنهي حاجة من دول متشاركهاش أبداً مع تطبيق ذكاء اصطناعي؟",
+        o: ["سؤال في مادة الرياضيات", "كلمة المرور بتاعتك", "فكرة لموضوع تعبير"], a: 1,
+        why: "كلمات المرور والمعلومات الشخصية لازم تفضل سر." },
+
+      { s: "الألعاب الإلكترونية", t: "الوعي السيبراني والألعاب الإلكترونية الخطرة", pg: "ص 81 - 86",
+        pts: ["أنواع الألعاب: تعليمية، واستراتيجية، وجماعية، ومحاكاة، وترفيهية.",
+              "من فوائدها: تنمية مهارات التفكير والتعاون وسرعة رد الفعل والتركيز.",
+              "من مخاطر الألعاب الخطرة: مشاهد العنف، وحيل نفسية تخليك تلعب كتير (Dark Patterns).",
+              "وكمان الدفع مقابل الفوز (Pay to Win)، وصناديق الغنائم (Loot Boxes) اللي بتشبه القمار."],
+        q: "أنهي حاجة في الألعاب الخطرة بتشبه القمار؟",
+        o: ["صناديق الغنائم Loot Boxes", "الألعاب التعليمية", "الألعاب الجماعية"], a: 0,
+        why: "صناديق الغنائم بتخليك تدفع على أمل تكسب جائزة عشوائية." },
+
+      { s: "التزييف العميق", t: "الذكاء الاصطناعي والتزييف العميق", pg: "ص 87 - 95",
+        pts: ["التزييف العميق (Deepfake) صور أو فيديوهات أو أصوات مزيفة بالذكاء الاصطناعي وبتبان حقيقية جداً.",
+              "بيتعمل بتقنية الشبكات التوليدية التنافسية GANs.",
+              "فيها جزئين: المولّد (Generator) بيعمل المزيف، والمميّز (Discriminator) بيحاول يكشفه.",
+              "المنافسة بينهم بتخلي التزييف أدق، وهدفنا نعرف نفرّق بين الحقيقي والمزيف."],
+        q: "في GANs، أنهي جزء بيعمل البيانات المزيفة؟",
+        o: ["المميّز Discriminator", "المولّد Generator", "المستخدم"], a: 1,
+        why: "المولّد بيعمل المزيف، والمميّز بيحاول يكتشفه." }
+    ];
+
+    const ctabs = $("ctabs");
+    const mainEl = document.querySelector("main");
+
+    CUR.forEach((L, i) => {
+      const n = 4 + i;
+
+      const tab = document.createElement("button");
+      tab.setAttribute("onclick", "showLesson(" + n + ")");
+      tab.textContent = (i + 1) + ". " + L.s;
+      ctabs.appendChild(tab);
+
+      const sec = document.createElement("section");
+      sec.className = "lesson";
+      sec.id = "l" + n;
+
+      const info = document.createElement("div");
+      info.className = "panel";
+      const h = document.createElement("h2"); h.textContent = L.t;
+      const src = document.createElement("p"); src.className = "src"; src.textContent = "من الكتاب: " + L.pg;
+      const ol = document.createElement("ol");
+      L.pts.forEach((t, k) => {
+        const li = document.createElement("li");
+        li.style.setProperty("--i", k);
+        li.textContent = t;
+        ol.appendChild(li);
+      });
+      info.append(h, src, ol);
+
+      if (L.code) {
+        const box = document.createElement("div"); box.className = "codebox";
+        const cp = document.createElement("button"); cp.className = "copy"; cp.textContent = "نسخ";
+        const pre = document.createElement("pre"); pre.id = "cc" + n; pre.textContent = L.code;
+        cp.onclick = () => copyCode(cp, "cc" + n);
+        box.append(cp, pre);
+        info.appendChild(box);
       }
 
-      const even = Number(value) % 2 === 0;
-      result.textContent = even ? "الرقم زوجي" : "الرقم فردي";
-      result.style.color = even ? "green" : "darkorange";
-      get(even ? "pic" : "cat").classList.remove("hidden");
+      const quiz = document.createElement("div");
+      quiz.className = "panel demo";
+      const qh = document.createElement("h3"); qh.textContent = "اختبر نفسك";
+      const qt = document.createElement("p"); qt.className = "qtext"; qt.textContent = L.q;
+      const why = document.createElement("div"); why.className = "why";
+      quiz.append(qh, qt);
+      const btns = [];
+      L.o.forEach((text, k) => {
+        const b = document.createElement("button");
+        b.className = "qopt"; b.textContent = text;
+        b.onclick = () => {
+          btns.forEach(x => x.disabled = true);
+          b.classList.add(k === L.a ? "ok" : "no");
+          btns[L.a].classList.add("ok");
+          say2(why, (k === L.a ? "✅ صح. " : "❌ لأ. ") + L.why);
+        };
+        btns.push(b);
+        quiz.appendChild(b);
+      });
+      quiz.appendChild(why);
 
-      const item = document.createElement("li");
-      item.textContent = value + " - " + result.textContent;
-      get("history").prepend(item);
-      if (get("history").children.length > 5) get("history").lastElementChild.remove();
-    }
+      sec.append(info, quiz);
+      mainEl.appendChild(sec);
+    });
 
-    function clearAll() {
-      get("num").value = "";
-      get("result").textContent = "";
-      get("history").innerHTML = "";
-      get("pic").classList.add("hidden");
-      get("cat").classList.add("hidden");
-    }
-
-    function startGame() {
-      secret = Math.floor(Math.random() * 100) + 1;
-      tries = 0;
-      get("game").classList.remove("hidden");
-      get("hint").textContent = "";
-      get("guess").value = "";
-      get("guess").focus();
-    }
-
-    function playGuess() {
-      const n = Number(get("guess").value);
-      const hint = get("hint");
-
-      if (!Number.isInteger(n) || n < 1 || n > 100) {
-        hint.textContent = "اكتب رقم من 1 لـ 100";
-        return;
-      }
-      tries++;
-      if (n === secret) hint.textContent = "🎉 صح! جبته في " + tries + " محاولة";
-      else hint.textContent = n < secret ? "⬆️ الرقم أكبر" : "⬇️ الرقم أصغر";
-      get("guess").select();
+    function say2(el, text) {
+      el.textContent = text;
+      el.classList.remove("pop");
+      void el.offsetWidth;
+      el.classList.add("pop");
     }
   </script>
 
